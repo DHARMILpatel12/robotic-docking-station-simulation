@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="docking_station">
+  <link
+    name="dock_base_link">
+    <inertial>
+      <origin
+        xyz="0 0 -0.213531087448928"
+        rpy="0 0 0" />
+      <mass
+        value="573.588407165544" />
+      <inertia
+        ixx="96.4497844585163"
+        ixy="-9.0801931945661E-15"
+        ixz="-5.72291833116225E-16"
+        iyy="51.5489241846964"
+        iyz="1.48594177254428E-16"
+        izz="124.185276051969" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://dock/meshes/visual/dock_base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://dock/meshes/visual/dock_base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="left_door_link">
+    <inertial>
+      <origin
+        xyz="-1.6653E-16 -0.21651 0.24603"
+        rpy="0 0 0" />
+      <mass
+        value="107.51" />
+      <inertia
+        ixx="6.3781"
+        ixy="-4.5223E-16"
+        ixz="-6.9682E-16"
+        iyy="11.55"
+        iyz="0.63141"
+        izz="13.866" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://dock/meshes/visual/left_door_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://dock/meshes/visual/left_door_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_door_joint"
+    type="revolute">
+    <origin
+      xyz="0 0.6 0.14"
+      rpy="0 0 0" />
+    <parent
+      link="dock_base_link" />
+    <child
+      link="left_door_link" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="0"
+      upper="1.919"
+      effort="10"
+      velocity="1.5" />
+  </joint>
+  <link
+    name="right_door_link">
+    <inertial>
+      <origin
+        xyz="-3.3307E-16 0.21651 0.24603"
+        rpy="0 0 0" />
+      <mass
+        value="107.51" />
+      <inertia
+        ixx="6.3781"
+        ixy="2.051E-15"
+        ixz="-4.407E-16"
+        iyy="11.55"
+        iyz="-0.63141"
+        izz="13.866" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://dock/meshes/visual/right_door_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://dock/meshes/visual/right_door_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_door_joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.6 0.14"
+      rpy="0 0 0" />
+    <parent
+      link="dock_base_link" />
+    <child
+      link="right_door_link" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="0"
+      upper="1.919"
+      effort="10"
+      velocity="1.5" />
+  </joint>
+</robot>

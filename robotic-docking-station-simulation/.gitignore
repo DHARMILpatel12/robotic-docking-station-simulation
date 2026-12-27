@@ -1,0 +1,26 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+logs/
+
+# ROS 1 / catkin
+devel/
+.catkin_tools/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Runtime and generated logs
+*.log

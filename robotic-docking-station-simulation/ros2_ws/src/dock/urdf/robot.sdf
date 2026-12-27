@@ -1,0 +1,150 @@
+<sdf version="1.11">
+  <model name="docking_station">
+    <link name="dock_base_link">
+      <inertial>
+        <pose>0 0 -0.21353108744892799 0 0 0</pose>
+        <mass>573.58840716554403</mass>
+        <inertia>
+          <ixx>96.449784458516305</ixx>
+          <ixy>-9.0801931945660996e-15</ixy>
+          <ixz>-5.7229183311622505e-16</ixz>
+          <iyy>51.548924184696403</iyy>
+          <iyz>1.48594177254428e-16</iyz>
+          <izz>124.185276051969</izz>
+        </inertia>
+      </inertial>
+      <collision name="dock_base_link_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://dock/meshes/visual/dock_base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="dock_base_link_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://dock/meshes/visual/dock_base_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.990196109 1 1 1</diffuse>
+          <ambient>0.990196109 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name="left_door_joint" type="revolute">
+      <pose relative_to="dock_base_link">0 0.59999999999999998 0.14000000000000001 0 0 0</pose>
+      <parent>dock_base_link</parent>
+      <child>left_door_link</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.919</upper>
+          <effort>10</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="left_door_link">
+      <pose relative_to="left_door_joint">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-1.6652999999999999e-16 -0.21651000000000001 0.24603 0 0 0</pose>
+        <mass>107.51000000000001</mass>
+        <inertia>
+          <ixx>6.3780999999999999</ixx>
+          <ixy>-4.5222999999999995e-16</ixy>
+          <ixz>-6.9681999999999995e-16</ixz>
+          <iyy>11.550000000000001</iyy>
+          <iyz>0.63141000000000003</iyz>
+          <izz>13.866</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_door_link_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://dock/meshes/visual/left_door_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="left_door_link_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://dock/meshes/visual/left_door_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.990199983 1 1 1</diffuse>
+          <ambient>0.990199983 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name="right_door_joint" type="revolute">
+      <pose relative_to="dock_base_link">0 -0.59999999999999998 0.14000000000000001 0 0 0</pose>
+      <parent>dock_base_link</parent>
+      <child>right_door_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.919</upper>
+          <effort>10</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="right_door_link">
+      <pose relative_to="right_door_joint">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-3.3307000000000001e-16 0.21651000000000001 0.24603 0 0 0</pose>
+        <mass>107.51000000000001</mass>
+        <inertia>
+          <ixx>6.3780999999999999</ixx>
+          <ixy>2.051e-15</ixy>
+          <ixz>-4.4069999999999999e-16</ixz>
+          <iyy>11.550000000000001</iyy>
+          <iyz>-0.63141000000000003</iyz>
+          <izz>13.866</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_door_link_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://dock/meshes/visual/right_door_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="right_door_link_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://dock/meshes/visual/right_door_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.990199983 1 1 1</diffuse>
+          <ambient>0.990199983 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
